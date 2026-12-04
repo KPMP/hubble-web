@@ -8,9 +8,9 @@ import { SearchProvider, WithSearch } from "@elastic/react-search-ui";
 import ElasticsearchAPIConnector from "@elastic/search-ui-elasticsearch-connector";
 
 const connector = new ElasticsearchAPIConnector({
-    host: process.env.REACT_APP_ES_HOST,
+    host: import.meta.env.REACT_APP_ES_HOST,
     index: "spatial-viewer",
-    apiKey: process.env.REACT_APP_ES_API_KEY
+    apiKey: import.meta.env.REACT_APP_ES_API_KEY
 });
   
   const searchConfig = {
