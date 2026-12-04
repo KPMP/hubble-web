@@ -7,6 +7,8 @@ import { handleGoogleAnalyticsEvent } from "../../helpers/googleAnalyticsHelper"
 import ReportCard from '../ReportCard/ReportCard';
 import Api from '../../helpers/Api';
 import { resultConverter } from '../../helpers/dataHelper';
+import ElasticsearchAPIConnector from "@elastic/search-ui-elasticsearch-connector";
+
 
 class SpatialViewer extends Component {
 

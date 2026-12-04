@@ -6,13 +6,13 @@ import { NavFooter } from 'kpmp-common-components';
 import { handleGoogleAnalyticsEvent } from '../../helpers/googleAnalyticsHelper';
 import AppSearchAPIConnector from "@elastic/search-ui-app-search-connector";
 import { SearchProvider, WithSearch } from "@elastic/react-search-ui";
+import ElasticsearchAPIConnector from "@elastic/search-ui-elasticsearch-connector";
 
-const connector = new AppSearchAPIConnector({
-    searchKey: import.meta.env.REACT_APP_SEARCH_KEY,
-    engineName: "spatial-viewer",
-    endpointBase: import.meta.env.REACT_APP_SEARCH_ENDPOINT,
-    cacheResponses: false
-  })
+const connector = new ElasticsearchAPIConnector({
+    host: process.env.REACT_APP_ES_HOST,
+    index: "spatial-viewer",
+    apiKey: process.env.REACT_APP_ES_API_KEY
+});
   
   const searchConfig = {
     apiConnector: connector,
