@@ -2,6 +2,9 @@
     "coordinationSpace": {
     "dataset": {
         "A": "A"
+    },
+    "spatialChannelsSortOrder": {
+        "A": "alphabetical"
     }
 },
     "datasets": [
@@ -46,7 +49,8 @@
       {
         "component": "layerController",
         "coordinationScopes": {
-          "dataset": "A"
+          "dataset": "A",
+          "spatialChannelsSortOrder": "A"
         },
         "props": {
             "globalDisable3d": true,
@@ -69,5 +73,5 @@
     }
 ],
     "name": "KPMP Spatial Viewer",
-    "version": "1.0.4"
+    "version": "1.0.18"
 }
