@@ -59,7 +59,7 @@ class SpatialViewer extends Component {
                     "Authorization" : `Bearer ${import.meta.env.REACT_APP_SEARCH_KEY}`
                 }
             }).then((response) => {
-                result = resultConverter(response.data.results)[0];
+                result = response.data.results[0];
                 this.props.setSelectedImageDataset(result);
             })
         return result;
