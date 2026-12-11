@@ -63,7 +63,7 @@ class ImageDatasetList extends Component {
     }
 
     getSearchResults = () => {
-        let spatialData = this.props.results;
+        let spatialData = resultConverter(this.props.results);
         this.setState({ "tableData": spatialData });
     };
 
