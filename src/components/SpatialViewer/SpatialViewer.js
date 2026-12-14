@@ -6,6 +6,7 @@ import { Navigate } from 'react-router';
 import { handleGoogleAnalyticsEvent } from "../../helpers/googleAnalyticsHelper";
 import ReportCard from '../ReportCard/ReportCard';
 import Api from '../../helpers/Api';
+import { removeUUID } from '../../helpers/dataHelper';
 import { resultConverter } from '../../helpers/dataHelper';
 import ElasticsearchAPIConnector from "@elastic/search-ui-elasticsearch-connector";
 
