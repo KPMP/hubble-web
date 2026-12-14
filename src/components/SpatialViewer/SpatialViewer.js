@@ -57,7 +57,7 @@ class SpatialViewer extends Component {
             query
         ).then((response) => {
             const hit = response.data.hits.hits[0];
-            this.props.setSelectedImageDataset(result);
+            this.props.setSelectedImageDataset(hit);
         })
         return result;
     }
