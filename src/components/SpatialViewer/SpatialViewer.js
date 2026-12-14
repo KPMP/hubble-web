@@ -40,28 +40,26 @@ class SpatialViewer extends Component {
         }
     }
 
-    
     getSelectedImage = async () => {
         let result;
-        let config = {
-            "query": "",
-            "filters": {
-                "all": [
-                    { "dlfileid": this.state.fileid }
-                ]
-            }
-        }
-        await Api.getInstance().post(
-            import.meta.env.REACT_APP_SEARCH_ENDPOINT + "/api/as/v1/engines/spatial-viewer/search.json", 
-            config, 
-            { 
-                headers: {
-                    "Authorization" : `Bearer ${import.meta.env.REACT_APP_SEARCH_KEY}`
+        const query = {
+            size: 1,
+            query: {
+                bool: {
+                    filter: [
+                        { term: { dlfileid: this.state.fileid } }
+                    ]
                 }
-            }).then((response) => {
-                result = resultConverter(response.data.results)[0];
-                this.props.setSelectedImageDataset(result);
-            })
+            }
+        };
+        await Api.getInstance().post(
+            import.meta.env.REACT_APP_ES_HOST + "/spatial-viewer/_search",
+            query
+        ).then((response) => {
+            const hit = response.data.hits.hits[0];
+            result = hit ? resultConverter([hit._source])[0] : undefined;
+            this.props.setSelectedImageDataset(result);
+        })
         return result;
     }
 
