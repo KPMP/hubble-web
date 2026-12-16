@@ -6,7 +6,10 @@ import { Navigate } from 'react-router';
 import { handleGoogleAnalyticsEvent } from "../../helpers/googleAnalyticsHelper";
 import ReportCard from '../ReportCard/ReportCard';
 import Api from '../../helpers/Api';
+import { removeUUID } from '../../helpers/dataHelper';
 import { resultConverter } from '../../helpers/dataHelper';
+import ElasticsearchAPIConnector from "@elastic/search-ui-elasticsearch-connector";
+
 
 class SpatialViewer extends Component {
 
@@ -38,28 +41,32 @@ class SpatialViewer extends Component {
         }
     }
 
-    
     getSelectedImage = async () => {
         let result;
-        let config = {
-            "query": "",
-            "filters": {
-                "all": [
-                    { "dlfileid": this.state.fileid }
-                ]
-            }
-        }
-        await Api.getInstance().post(
-            import.meta.env.REACT_APP_SEARCH_ENDPOINT + "/api/as/v1/engines/spatial-viewer/search.json", 
-            config, 
-            { 
-                headers: {
-                    "Authorization" : `Bearer ${import.meta.env.REACT_APP_SEARCH_KEY}`
+        const query = {
+            size: 1,
+            query: {
+                bool: {
+                    filter: [
+                        { term: { dlfileid: this.state.fileid } }
+                    ]
                 }
-            }).then((response) => {
-                result = resultConverter(response.data.results)[0];
-                this.props.setSelectedImageDataset(result);
-            })
+            }
+        };
+        await Api.getInstance().post(
+            import.meta.env.REACT_APP_ES_HOST + "/spatial-viewer/_search",
+            query
+        ).then((response) => {
+            const hit = response.data.hits.hits[0];
+            if (hit) {
+                result = { ...hit._source, id: hit._id };
+                if (result.filename) {
+                    result.longfilename = result.filename;
+                    result.filename = removeUUID(result.filename);
+                }
+            }
+            this.props.setSelectedImageDataset(result);
+        })
         return result;
     }
 
