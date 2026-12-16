@@ -1,6 +1,9 @@
 # Changelog
 
-## Release 2.13 (unreleased)
+## Release 2.14
+Brief summary:
+- Channel sorting
+- Visium name change
 
 ## Release 2.12 
 Brief summary:
